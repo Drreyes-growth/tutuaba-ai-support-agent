@@ -1,0 +1,7 @@
+order_id,customer_first_name,status,delivery_date,window,total_cop
+TS-1001,Laura,delivered,2026-12-10,morning,135000
+TS-1002,Andrés,out_for_delivery,2026-12-15,afternoon,160000
+TS-1003,Camila,preparing,2026-12-15,afternoon,95000
+TS-1004,Jorge,scheduled,2026-12-18,morning,210000
+TS-1005,Valentina,cancelled,2026-12-12,morning,120000
+TS-1006,Mateo,paid,2026-12-16,afternoon,175000

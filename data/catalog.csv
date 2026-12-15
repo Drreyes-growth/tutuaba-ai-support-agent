@@ -1,0 +1,13 @@
+sku,name,type,price_cop,occasions
+R-ALG,Ramo Alegría,bouquet,95000,"birthday,get well,thank you"
+R-PAS,Ramo Pasión,bouquet,140000,"anniversary,love"
+R-GRA,Ramo Gratitud,bouquet,85000,"thank you,corporate"
+C-SOL,Caja Sol,box,120000,"birthday"
+C-ETR,Caja Eterna,box,210000,"anniversary,love"
+C-TER,Caja Ternura,box,110000,"new baby"
+A-PAZ,Arreglo Paz,arrangement,160000,"sympathy"
+A-EJE,Arreglo Ejecutivo,arrangement,180000,"corporate"
+X-CHO,Chocolates,add-on,35000,"birthday,love,thank you,new baby"
+X-TAR,Tarjeta,add-on,8000,"all"
+X-GLO,Globo,add-on,22000,"birthday,love,new baby"
+X-OSO,Oso de peluche,add-on,45000,"birthday,love,new baby"
