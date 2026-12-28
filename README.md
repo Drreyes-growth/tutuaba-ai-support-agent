@@ -25,7 +25,7 @@ A small online flower shop gets the same questions every day: "Will it arrive to
 Customer message → n8n Webhook → AI Agent (Claude)
                                    ├─ Knowledge base tool (policies, occasions, catalog)
                                    └─ Order lookup tool (orders.csv)
-                                 → Respond: {"reply": "...", "handoff": true|false}
+                                 → Respond: {"reply": "...", "handoff": true|false, "handoff_reason": "..."}
 ```
 
 - `n8n/` – system prompt, build steps and the exported workflow.

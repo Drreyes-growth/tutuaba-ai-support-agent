@@ -4,7 +4,7 @@ Usage:
     export N8N_WEBHOOK_URL="https://<your-n8n>/webhook/tutuaba-agent"
     python evals/run_evals.py
 
-The webhook must return JSON: {"reply": "<text>", "handoff": true|false}
+The webhook must return JSON: {"reply": "<text>", "handoff": true|false, "handoff_reason": "<text>"}
 Results are written to evals/results.csv and a summary is printed.
 """
 import csv
@@ -58,11 +58,12 @@ def main() -> None:
             answer = ask(case["question"], session_id=case["id"])
             passed, reason = score(case, answer)
         except Exception as exc:  # network or format error counts as a failure
-            answer, passed, reason = {"reply": "", "handoff": None}, False, f"error: {exc}"
+            answer, passed, reason = {"reply": "", "handoff": None, "handoff_reason": ""}, False, f"error: {exc}"
         latency = round(time.time() - start, 2)
         by_cat[case["category"]][0] += passed
         by_cat[case["category"]][1] += 1
         rows.append({**case, "reply": answer.get("reply", ""), "handoff": answer.get("handoff"),
+                     "handoff_reason": answer.get("handoff_reason", ""),
                      "passed": passed, "reason": reason, "latency_s": latency})
         print(f"{case['id']} {'PASS' if passed else 'FAIL'} {reason}")
 
