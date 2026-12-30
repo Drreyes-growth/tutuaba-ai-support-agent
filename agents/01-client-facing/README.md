@@ -1,6 +1,6 @@
 # Agent 1 – Client-facing agent ("Raju")
 
-[← All agents](../../README.md) · [SOP](SOP.md) · [Build steps](n8n/BUILD.md)
+[← All agents](../../README.md) · [SOP](SOP.md) · [Use cases](USE_CASES.md) · [Build steps](n8n/BUILD.md)
 
 > **Job:** Answer every customer question about products, delivery, orders and payment, and hand off anything that needs judgment.
 
@@ -14,8 +14,9 @@ A small online flower shop gets the same questions every day: "Will it arrive to
 
 ## Current state
 
-- Written: SOP, system prompt v1, knowledge base, build steps, order lookup tool, 60 test questions.
-- Not done yet: building the workflow in n8n, running the evals and exporting the workflow. There are no results to show yet.
+- Written: SOP, 23 use cases, system prompt v1, knowledge base, order lookup tool, 60 test questions and an importable n8n workflow.
+- Checked: the workflow runs end to end in n8n 2.50 against a simulated model (reply format, memory and order lookup).
+- Not done yet: running it with Claude and scoring the evals. There are no results to show yet.
 - The prompt, knowledge base and questions follow the shop's rules in [SOP.md](SOP.md).
 
 ## What it does
@@ -40,7 +41,7 @@ Customer message → n8n Webhook → AI Agent (Claude)
                                  → Respond: {"reply": "...", "handoff": true|false, "handoff_reason": "..."}
 ```
 
-- `n8n/` – system prompt, build steps and the order lookup tool.
+- `n8n/` – importable workflow, the script that builds it, system prompt, build steps and order lookup tool.
 - `knowledge/` and `data/` – policies, subscriptions and occasion guide, plus a synthetic catalog and orders.
 - `evals/` – 60 test questions with expected behavior, and the script that scores the agent.
 
