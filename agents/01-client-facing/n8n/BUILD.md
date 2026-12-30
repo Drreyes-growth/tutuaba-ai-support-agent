@@ -1,5 +1,7 @@
 # Building the n8n workflow
 
+All paths below are relative to `agents/01-client-facing/`.
+
 Workflow: **Webhook → AI Agent → Respond to Webhook**
 
 v1 keeps the knowledge base inside the prompt (it is about 3 KB). v2 moves it to a vector store, so the eval results show whether retrieval helps.

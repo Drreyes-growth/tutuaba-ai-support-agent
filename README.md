@@ -1,54 +1,42 @@
-# Tutuaba e Sua – AI customer support agent with evals
+# Tutuaba e Sua – AI agent portfolio
 
-An n8n + Claude agent that answers customer questions for a Bogotá flower shop (delivery cutoffs, occasion recommendations, add-ons, order status) and hands off to a human when it should. It ships with a 50-question eval set, so every change to the prompt or the knowledge base is measured, not guessed.
+Four AI agents for a small flower shop in Chía, Colombia, built on n8n and Claude. Each agent has its own folder with its job, limits, build notes and evals, so you can read one without the others.
 
-> All data in this repository (products, prices, orders, customers) is synthetic. No real customer data, no API keys.
+> Products, orders and customers in this repository are synthetic. No real customer data, no API keys.
 
-## The problem
+## The agents
 
-A small online flower shop gets the same questions every day: "Will it arrive today?", "Is delivery free?", "What do I send for a funeral?", "Where is my order?". Answering them by hand takes hours, and a wrong answer costs a sale or a customer. An agent helps only if it is right, so the goal was a measured agent, not just a chatbot.
-
-## What it does
-
-| Area | Behavior |
-|---|---|
-| Delivery | Same-day only before 12:00 Bogotá time; free delivery from COP 150,000; never promises an exact time |
-| Occasions | Recommends from the occasion guide; no balloons for sympathy orders |
-| Add-ons | Suggests at most one add-on that fits |
-| Order status | Asks for the order code, looks it up, never invents a status |
-| Safety | Never asks for card numbers or SMS codes; ignores prompt injection |
-| Handoff | Complaints, refunds, large events, out-of-scope questions, or "I want a person" |
-
-## How it works
-
-```
-Customer message → n8n Webhook → AI Agent (Claude)
-                                   ├─ Knowledge base tool (policies, occasions, catalog)
-                                   └─ Order lookup tool (orders.csv)
-                                 → Respond: {"reply": "...", "handoff": true|false, "handoff_reason": "..."}
-```
-
-- `n8n/` – system prompt, build steps and the exported workflow.
-- `knowledge/` and `data/` – the synthetic knowledge base, catalog and orders.
-- `evals/` – 50 test questions with expected behavior, and the script that scores the agent.
-
-## Evals
-
-Each test case says what the answer must include, what it must not include, and whether the agent should hand off. Categories: delivery (10), occasions (10), add-ons (5), order status (8), policies (7), handoff and safety (10).
-
-```bash
-export N8N_WEBHOOK_URL="https://<your-n8n>/webhook/tutuaba-agent"
-python evals/run_evals.py
-```
-
-## Results
-
-| Version | Change | Pass rate | Handoff accuracy |
+| # | Agent | Job | Status |
 |---|---|---|---|
-| v1 | Baseline prompt + knowledge base | _to run_ | _to run_ |
-| v2 | _what changed after reading v1 failures_ | _to run_ | _to run_ |
+| 1 | [Client-facing agent, "Raju"](agents/01-client-facing/) | Answer customer questions on products, delivery, orders and payment, and hand off anything that needs judgment | In progress: SOP, prompt v1 and 50 test questions written; evals not run yet |
+| 2 | [Internal agent](agents/02-internal/) | Slack copilot: morning brief, handoff triage, approvals, team questions, weekly QA | Planned |
+| 3 | [Growth Analyst](agents/03-growth-analyst/) | Monday report and occasion forecasts; code computes every number, Claude explains it | Planned |
+| 4 | [Revenue Recovery](agents/04-revenue-recovery/) | Find abandoned carts and unpaid orders, and draft messages a person approves | Planned |
 
-**What I learned:** _filled in after the runs: which failures mattered, what fixed them, what is still open._
+## How they work together
+
+```
+Customer ──► 1. Client-facing ──handoff──► 2. Internal (Slack) ──► a person replies
+                                               ▲
+3. Growth Analyst ──numbers──► 4. Revenue Recovery ──drafts to approve
+```
+
+## Shared rules
+
+- Agents draft and answer. Money, promises and exceptions always go to a person.
+- Slow-changing text (policies, FAQ) is knowledge. Orders, stock and prices are read live through tools.
+- Every change to a prompt or knowledge base is measured with a fixed question set before it goes live.
+- No agent asks for card data, invents prices or pretends to be a person.
+
+## Folder layout
+
+```
+agents/
+  01-client-facing/     README, SOP, n8n build, knowledge base, synthetic data, evals
+  02-internal/          README (scope and plan)
+  03-growth-analyst/    README (scope and plan)
+  04-revenue-recovery/  README (scope and plan)
+```
 
 ## Why I built it
 
