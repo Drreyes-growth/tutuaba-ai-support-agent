@@ -1,27 +1,47 @@
-# Tutuaba e Sua – store policies (synthetic data for this demo)
+# Tutuaba e Sua – store policies
 
-All names, prices and orders in this repository are invented for testing.
+The shop's public rules as of December 2026. Products, orders and customers elsewhere in this folder are synthetic.
 
 ## Delivery
-- City: Bogotá only.
-- Same-day delivery: orders paid before 12:00 (noon, Bogotá time), Monday to Saturday.
-- Orders paid after 12:00 are delivered the next delivery day.
-- No deliveries on Sundays. On holidays, only orders placed in advance.
-- Delivery fee: COP 12,000. Free delivery for orders from COP 150,000 (products only, before delivery fee).
-- Delivery windows: morning (9:00–13:00) or afternoon (14:00–18:00). Exact times cannot be guaranteed.
+- Standard zone: Chía, Cajicá and all of Bogotá.
+- Days and hours: Monday to Saturday, 4:00 p.m. to 10:00 p.m. (Bogotá time). Exact times are not guaranteed.
+- Notice: orders are made to order, 1 day ahead.
+- Same day: only if requested before 1:30 p.m., and a person must confirm capacity. After 1:30 p.m., the next delivery day.
+- Fee in the standard zone: COP 15,000 for orders up to and including COP 100,000. Free above COP 100,000. The total counts products only, before delivery.
+- Special Delivery: COP 20,000 extra per order, even with free delivery. It covers arrangements tagged Special Delivery, an exact time, Sundays and holidays. A person confirms the slot.
+- Sundays and holidays: only booked in advance, subject to availability, with Special Delivery.
+- South of Bogotá: a person confirms the date of a single order.
+- Other towns in Cundinamarca (Sopó, Tocancipá, Zipaquirá, Cota and others): next day, Monday to Saturday, same hours. A person quotes the fee. Free delivery does not apply.
+- Outside Cundinamarca: a person quotes it.
+- Nobody home: we wait 10 minutes and call the buyer and the recipient. If it cannot be left at reception, it returns to the workshop. Redelivery costs COP 12,000 in Chía and Cajicá or COP 18,000 in Bogotá, paid before it goes out again.
+- Pick-up: there is no shop open to the public. Pick-up is arranged in advance at a point in Chía.
+
+## Orders
+- Flowers are natural, so an arrangement is very similar to the photo, with small variations in opening or tone.
+- Catalog designs can be adapted. Designs from scratch are quoted by a person.
+- Greeting card: COP 1,000.
+- An order can be anonymous. The sender's identity is not shared with the recipient.
+- A photo of the finished arrangement is usually sent before delivery, and customers can ask for it.
+- Fresh flowers only; no preserved flowers.
+- Care: cut stems diagonally, use clean water, change it every 2 days, keep away from direct sun and heat.
 
 ## Changes and cancellations
-- Address or message changes: allowed until 2 hours before the delivery window starts.
-- Cancellations with full refund: until 24 hours before delivery. After that, store credit only.
-- Flowers are natural; the arrangement may vary slightly from the photo with flowers of equal or higher value.
+- A cancellation with refund is possible while the order status is "Received". Once prepared or dispatched, it cannot be cancelled.
+- A person handles every change, cancellation and refund.
 
 ## Payments
-- Card, PSE and Nequi through the online store.
+- Bank transfer, Bre-B, Nequi, Daviplata, credit and debit cards, PSE and payments from abroad.
+- Orders are paid in full in advance. There is no cash on delivery. A person confirms the payment.
+- Electronic invoices are issued on request with the customer's tax details.
 - The agent never asks for card numbers, passwords or one-time codes.
 
-## When to hand off to a human
-- Complaints about a delivered order (damaged, wrong, late more than 2 hours).
-- Refund requests.
-- Corporate or event orders over 10 arrangements.
-- Any question the knowledge base does not answer.
-- The customer asks for a person.
+## When to hand off to a person
+- A request for delivery today (before 1:30 p.m.), on a Sunday or holiday, or at an exact time.
+- A single order to the south of Bogotá, or any order outside the standard zone.
+- Events, corporate orders, more than 10 arrangements, or custom designs.
+- Complaints, refunds, cancellations, broken vases, or changes to a placed order or plan.
+- An order ready to be confirmed and paid.
+- The answer is not in the knowledge base.
+- The customer asks for a person, sounds upset, or two attempts have not solved it.
+
+General questions about these rules ("Do you deliver on Sundays?", "How much is Special Delivery?") are answered without a handoff.

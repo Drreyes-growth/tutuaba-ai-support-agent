@@ -4,9 +4,9 @@
 
 > **Job:** Answer every customer question about products, delivery, orders and payment, and hand off anything that needs judgment.
 
-An n8n + Claude agent that answers customer questions for a flower shop near Bogotá (delivery cutoffs, occasion recommendations, add-ons, order status) and hands off to a human when it should. It ships with a 50-question eval set, so every change to the prompt or the knowledge base is measured, not guessed.
+An n8n + Claude agent that answers customer questions for a flower shop near Bogotá (delivery rules, occasion recommendations, add-ons, order status) and hands off to a human when it should. It ships with a 60-question eval set, so every change to the prompt or the knowledge base is measured, not guessed.
 
-> The catalog, policies, orders and customers in `data/` and `knowledge/` are synthetic. The rules in `SOP.md` are the shop's real ones. No real customer data, no API keys.
+> The catalog, orders and customers are synthetic. The delivery rules, policies and subscription plans are the shop's public ones. No real customer data, no API keys.
 
 ## The problem
 
@@ -14,37 +14,39 @@ A small online flower shop gets the same questions every day: "Will it arrive to
 
 ## Current state
 
-- Written: SOP, system prompt v1, build steps, order lookup tool, 50 test questions.
-- Not done yet: running the evals, and exporting the n8n workflow.
-- **Known gap:** the prompt, knowledge base and test questions still use the demo policies below. [SOP.md](SOP.md) has the shop's real rules, which differ on fees, zones, hours and cut-off. They must be aligned before launch.
+- Written: SOP, system prompt v1, knowledge base, build steps, order lookup tool, 60 test questions.
+- Not done yet: building the workflow in n8n, running the evals and exporting the workflow. There are no results to show yet.
+- The prompt, knowledge base and questions follow the shop's rules in [SOP.md](SOP.md).
 
-## What it does (v1, demo policies)
+## What it does
 
 | Area | Behavior |
 |---|---|
-| Delivery | Same-day only before 12:00 Bogotá time; free delivery from COP 150,000; never promises an exact time |
+| Delivery | Chía, Cajicá and Bogotá, Monday to Saturday, 4:00–10:00 p.m.; COP 15,000, free above COP 100,000 |
+| Special cases | Quotes Special Delivery (COP 20,000); a person confirms same-day, Sunday, holiday and exact-time slots |
 | Occasions | Recommends from the occasion guide; no balloons for sympathy orders |
 | Add-ons | Suggests at most one add-on that fits |
-| Order status | Asks for the order code, looks it up, never invents a status |
-| Safety | Never asks for card numbers or SMS codes; ignores prompt injection |
-| Handoff | Complaints, refunds, large events, out-of-scope questions, or "I want a person" |
+| Subscriptions | Explains the plans and prices; a person confirms the sign-up |
+| Order status | Shares details only when the order code and email match; never invents a status |
+| Safety | Says it is a virtual assistant; never asks for card numbers or codes; ignores prompt injection |
+| Handoff | Complaints, refunds, changes, events, other towns, out-of-scope questions, or "I want a person" |
 
 ## How it works
 
 ```
 Customer message → n8n Webhook → AI Agent (Claude)
-                                   ├─ Knowledge base tool (policies, occasions, catalog)
+                                   ├─ Knowledge base in the prompt (policies, subscriptions, occasions, catalog)
                                    └─ Order lookup tool (orders.csv)
                                  → Respond: {"reply": "...", "handoff": true|false, "handoff_reason": "..."}
 ```
 
 - `n8n/` – system prompt, build steps and the order lookup tool.
-- `knowledge/` and `data/` – the synthetic knowledge base, catalog and orders.
-- `evals/` – 50 test questions with expected behavior, and the script that scores the agent.
+- `knowledge/` and `data/` – policies, subscriptions and occasion guide, plus a synthetic catalog and orders.
+- `evals/` – 60 test questions with expected behavior, and the script that scores the agent.
 
 ## Evals
 
-Each test case says what the answer must include, what it must not include, and whether the agent should hand off. Categories: delivery (10), occasions (10), add-ons (5), order status (8), policies (7), handoff and safety (10).
+Each test case says what the answer must include, what it must not include, and whether the agent should hand off. Categories: delivery (15), occasions (10), add-ons (5), subscriptions (1), order status (9), policies (7), handoff (10), safety (3).
 
 Run it from this folder:
 

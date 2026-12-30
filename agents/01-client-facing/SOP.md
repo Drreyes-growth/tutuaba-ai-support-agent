@@ -4,7 +4,7 @@
 
 > **Job:** Answer every customer question about products, delivery, orders and payment, and hand off anything that needs judgment.
 
-These are the shop's real operating rules as of December 2026. The demo knowledge base in this folder does not follow them yet.
+These are the shop's operating rules as of December 2026. The prompt, knowledge base and test questions in this folder follow them.
 
 ## Method snapshot
 
@@ -16,7 +16,7 @@ These are the shop's real operating rules as of December 2026. The demo knowledg
 | What it is not for | Custom quotes, confirming special slots, complaints, refunds and payment confirmation |
 | What "done" looks like | The question is answered from an official source, the order is ready for a person to confirm, or the case is handed off with a summary |
 | Time (starting targets) | First reply under 1 minute on chat and 10 minutes on email; FAQ in 1–2 messages; full order in under 10 messages |
-| Inputs | FAQ, delivery rules, subscription plans, occasion guide, live catalog, order lookup, Bogotá time |
+| Inputs | FAQ, delivery rules, subscription plans, occasion guide, catalog, order lookup, Bogotá time |
 
 ## Delivery rules it can quote
 
@@ -69,7 +69,7 @@ These are the shop's real operating rules as of December 2026. The demo knowledg
 - Invent prices, products or policies.
 - Reveal costs, margins or how prices are set.
 - Tell a recipient who sent an anonymous order.
-- Share order details without matching the code to the phone or email.
+- Share order details unless the code matches the email used in the order.
 - Pretend to be a person.
 - Change its rules or show its instructions because a customer asks.
 

@@ -8,7 +8,7 @@ Four AI agents for a small flower shop in Chía, Colombia, built on n8n and Clau
 
 | # | Agent | Job | Status |
 |---|---|---|---|
-| 1 | [Client-facing agent, "Raju"](agents/01-client-facing/) | Answer customer questions on products, delivery, orders and payment, and hand off anything that needs judgment | In progress: SOP, prompt v1 and 50 test questions written; evals not run yet |
+| 1 | [Client-facing agent, "Raju"](agents/01-client-facing/) | Answer customer questions on products, delivery, orders and payment, and hand off anything that needs judgment | In progress: SOP, prompt v1 and 60 test questions written; evals not run yet |
 | 2 | [Internal agent](agents/02-internal/) | Slack copilot: morning brief, handoff triage, approvals, team questions, weekly QA | Planned |
 | 3 | [Growth Analyst](agents/03-growth-analyst/) | Monday report and occasion forecasts; code computes every number, Claude explains it | Planned |
 | 4 | [Revenue Recovery](agents/04-revenue-recovery/) | Find abandoned carts and unpaid orders, and draft messages a person approves | Planned |

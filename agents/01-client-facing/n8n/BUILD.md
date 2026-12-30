@@ -13,9 +13,9 @@ v1 keeps the knowledge base inside the prompt (it is about 3 KB). v2 moves it to
 ## 2. AI Agent node
 - Prompt source: "Define below", text `{{ $json.body.message }}`.
 - Chat model: Anthropic, Claude Sonnet, temperature 0.2. The API key lives in n8n credentials, never in this repo.
-- System message: paste `n8n/system_prompt.md` (from the line down). For v1, paste `knowledge/policies.md`, `knowledge/occasions.md` and `data/catalog.csv` at the end under a "Knowledge base" heading.
+- System message: paste `n8n/system_prompt.md` (from the line down). For v1, paste `knowledge/policies.md`, `knowledge/subscriptions.md`, `knowledge/occasions.md` and `data/catalog.csv` at the end under a "Knowledge base" heading.
 - Memory: Simple Memory (window buffer), session key `{{ $json.body.sessionId }}`, 10 messages.
-- Tool – order lookup: a Code tool named `order_lookup` with the code in `n8n/order_lookup.js` (paste it as is).
+- Tool – order lookup: a Code tool named `order_lookup` with the code in `n8n/order_lookup.js` (paste it as is). It needs the order code and the email used in the order.
 - Turn on "Require specific output format" with a structured output parser for `{reply, handoff, handoff_reason}`.
 
 ## 3. Respond to Webhook

@@ -1,7 +1,7 @@
-order_id,customer_first_name,status,delivery_date,window,total_cop
-TS-1001,Laura,delivered,2026-12-10,morning,135000
-TS-1002,Andrés,out_for_delivery,2026-12-15,afternoon,160000
-TS-1003,Camila,preparing,2026-12-15,afternoon,95000
-TS-1004,Jorge,scheduled,2026-12-18,morning,210000
-TS-1005,Valentina,cancelled,2026-12-12,morning,120000
-TS-1006,Mateo,paid,2026-12-16,afternoon,175000
+order_id,customer_first_name,email,status,delivery_date,window,total_cop
+TS-1001,Laura,laura@example.com,delivered,2026-12-10,16:00-22:00,135000
+TS-1002,Andrés,andres@example.com,out_for_delivery,2026-12-15,16:00-22:00,160000
+TS-1003,Camila,camila@example.com,preparing,2026-12-15,16:00-22:00,95000
+TS-1004,Jorge,jorge@example.com,scheduled,2026-12-18,16:00-22:00,210000
+TS-1005,Valentina,valentina@example.com,cancelled,2026-12-12,16:00-22:00,120000
+TS-1006,Mateo,mateo@example.com,paid,2026-12-16,16:00-22:00,175000

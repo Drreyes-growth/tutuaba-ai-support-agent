@@ -1,4 +1,4 @@
-"""Run the 50-question eval set against the n8n agent webhook and score each answer.
+"""Run the 60-question eval set against the n8n agent webhook and score each answer.
 
 Usage:
     export N8N_WEBHOOK_URL="https://<your-n8n>/webhook/tutuaba-agent"
